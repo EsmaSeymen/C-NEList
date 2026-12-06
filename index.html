@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CineList - Modern film keşif ve favori platformu. Filmleri keşfedin, kategorilere göre filtreleyin ve favori listenizi oluşturun.">
+  <title>CineList – Film Keşif ve Favori Platformu</title>
+  <!-- Google Fonts: Cinzel / Outfit / Inter benzeri modern tipografi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Harici CSS Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Üst Bilgi ve Ortak Navigasyon Menüsü -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="CineList Ana Sayfa">
+        <span class="logo-icon" aria-hidden="true">&#127916;</span>
+        <span class="logo-text">Cine<span class="logo-accent">List</span></span>
+      </a>
+
+      <!-- Mobil Menü Açma/Kapama Butonu -->
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Navigasyon menüsünü aç"
+        aria-expanded="false" aria-controls="main-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Ana Navigasyon">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="movies.html?type=Film" class="nav-link">Filmler</a></li>
+          <li><a href="movies.html?type=Dizi" class="nav-link">Diziler</a></li>
+          <li>
+            <a href="favorites.html" class="nav-link nav-fav-link">
+              Favorilerim
+              <span id="fav-count-badge" class="badge" aria-label="Favori sayısı">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ana İçerik Alanı -->
+  <main>
+    <!-- Hero (Karşılama) Alanı -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/images/hero-cinema.svg" alt="" class="hero-bg-img">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-badge">Sinema Dünyasına Hoş Geldiniz</span>
+        <h1 id="hero-title" class="hero-title">
+          Sıradaki <span class="text-accent">Favori Film veya Dizini</span> Keşfet
+        </h1>
+        <p class="hero-subtitle">
+          En yüksek puanlı film ve dizileri incele, türlere göre filtrele, detaylı kadro bilgilerine ulaş ve kendi izleme listeni oluştur.
+        </p>
+
+        <!-- Hızlı Arama Formu -->
+        <form id="hero-search-form" class="hero-search" role="search" aria-label="Hızlı film ve dizi arama">
+          <label for="home-search-input" class="sr-only">Film veya dizi ara</label>
+          <input type="search" id="home-search-input" class="search-input"
+            placeholder="Film, dizi adı, yönetmen veya tür ara..." autocomplete="off">
+          <button type="submit" class="btn btn-primary">Ara</button>
+        </form>
+
+        <div class="hero-actions">
+          <a href="movies.html?type=Film" class="btn btn-primary">Filmleri Keşfet</a>
+          <a href="movies.html?type=Dizi" class="btn btn-outline">Dizileri Keşfet</a>
+          <a href="#suggest-section" class="btn btn-outline">Öneri Gönder</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canlı Arama Sonuçları (Kullanıcı arama yaptığında dinamik olarak görünür) -->
+    <section id="home-search-results-section" class="section hidden" aria-labelledby="search-results-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="search-results-heading" class="section-title">Arama Sonuçları</h2>
+            <p id="home-search-count" class="section-subtitle">0 film bulundu</p>
+          </div>
+          <button type="button" id="clear-home-search" class="btn btn-outline btn-sm">Aramayı Temizle</button>
+        </div>
+        <div id="home-search-grid" class="movies-grid"></div>
+        <div id="home-search-empty" class="empty-state hidden">
+          <p class="empty-icon" aria-hidden="true">&#128269;</p>
+          <h3>Film Bulunamadı</h3>
+          <p>Aradığınız kritere uygun film bulunamadı. Farklı bir anahtar kelime deneyebilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Film Türlerine Göre Kategoriler -->
+    <section class="section categories-section" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="categories-heading" class="section-title">Türlere Göre Keşfet</h2>
+            <p class="section-subtitle">İzlemek istediğin türe tıklayarak filmleri anında filtrele</p>
+          </div>
+          <span id="home-movie-count" class="count-pill">48 Yapım</span>
+        </div>
+
+        <div id="home-category-pills" class="category-pills" role="group" aria-label="Film türü filtreleri">
+          <button type="button" class="category-pill active" data-genre="Tümü">Tümü</button>
+          <button type="button" class="category-pill" data-genre="Bilim Kurgu">Bilim Kurgu</button>
+          <button type="button" class="category-pill" data-genre="Aksiyon">Aksiyon</button>
+          <button type="button" class="category-pill" data-genre="Dram">Dram</button>
+          <button type="button" class="category-pill" data-genre="Gerilim">Gerilim</button>
+          <button type="button" class="category-pill" data-genre="Animasyon">Animasyon</button>
+          <button type="button" class="category-pill" data-genre="Macera">Macera</button>
+          <button type="button" class="category-pill" data-genre="Komedi">Komedi</button>
+          <button type="button" class="category-pill" data-genre="Korku">Korku</button>
+          <button type="button" class="category-pill" data-genre="Suç">Suç</button>
+          <button type="button" class="category-pill" data-genre="Romantik">Romantik</button>
+          <button type="button" class="category-pill" data-genre="Fantastik">Fantastik</button>
+          <button type="button" class="category-pill" data-genre="Belgesel">Belgesel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkan Filmler -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="featured-heading" class="section-title">Öne Çıkan Filmler &amp; Diziler</h2>
+            <p class="section-subtitle">Editör seçimi, yüksek puanlı sinema ve dizi klasikleri</p>
+          </div>
+          <a href="movies.html" class="section-link">Tümünü Gör &rarr;</a>
+        </div>
+
+        <div id="featured-movies-grid" class="movies-grid">
+          <!-- JavaScript ile dinamik olarak doldurulur -->
+        </div>
+        <div id="featured-empty" class="empty-state hidden">
+          <p>Seçilen kategoride öne çıkan film bulunamadı.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popüler Filmler -->
+    <section class="section section-alt" aria-labelledby="popular-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="popular-heading" class="section-title">Popüler Filmler &amp; Diziler</h2>
+            <p class="section-subtitle">İzleyicilerin en çok takip ettiği ve favorilediği yapımlar</p>
+          </div>
+          <a href="movies.html" class="section-link">Kataloğa Git &rarr;</a>
+        </div>
+
+        <div id="popular-movies-grid" class="movies-grid">
+          <!-- JavaScript ile dinamik olarak doldurulur -->
+        </div>
+        <div id="popular-empty" class="empty-state hidden">
+          <p>Seçilen kategoride popüler film bulunamadı.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Film Öneri Formu -->
+    <section id="suggest-section" class="section suggest-section" aria-labelledby="suggest-heading">
+      <div class="container">
+        <div class="suggest-card">
+          <div class="suggest-info">
+            <span class="hero-badge">Topluluk Katkısı</span>
+            <h2 id="suggest-heading" class="section-title">Film Önerisinde Bulun</h2>
+            <p class="section-subtitle">
+              CineList kataloğunda yer almasını istediğin bir film var mı? Formu doldurarak bize önerini iletebilirsin.
+            </p>
+            <ul class="suggest-perks">
+              <li>&#10003; Haftalık editör incelemesi</li>
+              <li>&#10003; IMDb ve detaylı kadro eklemesi</li>
+              <li>&#10003; Topluluk favorilerine katılım</li>
+            </ul>
+          </div>
+
+          <form id="suggest-form" class="suggest-form" novalidate>
+            <div class="form-group">
+              <label for="suggest-name" class="form-label">Adınız Soyadınız</label>
+              <input type="text" id="suggest-name" name="name" class="form-control" placeholder="Örn: Ahmet Yılmaz"
+                required>
+              <span id="name-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="suggest-email" class="form-label">E-posta Adresiniz</label>
+              <input type="email" id="suggest-email" name="email" class="form-control"
+                placeholder="Örn: ahmet@example.com" required>
+              <span id="email-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="suggest-movie" class="form-label">Önerdiğiniz Film</label>
+              <textarea id="suggest-movie" name="movie" rows="3" class="form-control"
+                placeholder="Örn: The Prestige (2006) - Christopher Nolan" required></textarea>
+              <span id="movie-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Öneri Gönder</button>
+
+            <!-- Genel Form Geri Bildirim Mesajı -->
+            <div id="form-feedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Film Detay Penceresi (Modal) -->
+  <div id="movie-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <button type="button" id="modal-close-btn" class="modal-close"
+        aria-label="Detay penceresini kapat">&times;</button>
+
+      <div class="modal-body">
+        <div class="modal-poster-wrap">
+          <img id="modal-poster" src="" alt="" class="modal-poster">
+        </div>
+        <div class="modal-info">
+          <div class="modal-meta-top">
+            <span id="modal-type" class="type-tag"></span>
+            <span id="modal-genre" class="genre-tag"></span>
+            <span id="modal-year" class="year-tag"></span>
+            <span id="modal-rating" class="rating-tag"></span>
+          </div>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-description" class="modal-description"></p>
+
+          <div class="modal-credits">
+            <div class="credit-item">
+              <span class="credit-label">Yönetmen:</span>
+              <span id="modal-director" class="credit-value"></span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-label">Oyuncular:</span>
+              <span id="modal-cast" class="credit-value"></span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="modal-fav-btn" class="btn btn-primary">
+              Favorilere Ekle
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yorumlar ve Yorum Yazma Alanı -->
+      <div class="modal-reviews">
+        <div class="modal-reviews-header">
+          <h3 id="modal-reviews-title" class="reviews-heading">Yorumlar (0)</h3>
+        </div>
+
+        <form id="review-form" class="review-form" novalidate>
+          <div class="review-form-row">
+            <div class="form-group">
+              <label for="review-author" class="form-label">Adınız</label>
+              <input
+                type="text"
+                id="review-author"
+                class="form-control"
+                placeholder="Örn: Ahmet Yılmaz"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="review-rating" class="form-label">Puanınız</label>
+              <select id="review-rating" class="form-control">
+                <option value="5">5 &#9733; - Mükemmel</option>
+                <option value="4">4 &#9733; - Çok İyi</option>
+                <option value="3">3 &#9733; - İyi</option>
+                <option value="2">2 &#9733; - İdare Eder</option>
+                <option value="1">1 &#9733; - Zayıf</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="review-text" class="form-label">Yorumunuz</label>
+            <textarea
+              id="review-text"
+              rows="2"
+              class="form-control"
+              placeholder="Bu yapım hakkında düşüncelerinizi yazın..."
+              required
+            ></textarea>
+          </div>
+          <div class="review-form-actions">
+            <span id="review-error" class="field-error" aria-live="polite"></span>
+            <button type="submit" class="btn btn-primary btn-sm">Yorum Gönder</button>
+          </div>
+        </form>
+
+        <div id="modal-reviews-list" class="review-list">
+          <!-- JavaScript ile dinamik doldurulur -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ortak Alt Bilgi (Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-icon" aria-hidden="true">&#127916;</span>
+          <span class="logo-text">Cine<span class="logo-accent">List</span></span>
+        </a>
+        <p class="footer-desc">
+          Modern ve sinematik film keşif deneyimi. Filmleri incele, puanları karşılaştır ve favori listeni oluştur.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Sayfalar</h3>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="movies.html?type=Film">Filmler</a></li>
+          <li><a href="movies.html?type=Dizi">Diziler</a></li>
+          <li><a href="favorites.html">Favorilerim</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Popüler Türler</h3>
+        <ul>
+          <li><a href="movies.html">Bilim Kurgu</a></li>
+          <li><a href="movies.html">Aksiyon</a></li>
+          <li><a href="movies.html">Dram</a></li>
+          <li><a href="movies.html">Gerilim</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 CineList. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Harici JavaScript Dosyaları -->
+  <script src="js/movies.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
